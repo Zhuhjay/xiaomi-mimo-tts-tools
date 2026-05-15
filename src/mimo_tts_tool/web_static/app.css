@@ -716,10 +716,16 @@ input[type="file"]:focus {
 
   .panel-header {
     align-items: flex-start;
+    flex-wrap: wrap;
   }
 
   .panel-header h2 {
     font-size: 17px;
+  }
+
+  .compact-actions {
+    width: 100%;
+    justify-content: flex-start;
   }
 
   #text {

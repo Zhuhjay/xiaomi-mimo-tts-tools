@@ -11,12 +11,18 @@
 | 内置音色 | `mimo-v2.5-tts` | `mimo-tts synth` / Web 内置音色 | 常规语音、唱歌模式、快速试音 |
 | 声音设计 | `mimo-v2.5-tts-voicedesign` | `mimo-tts design` / Web 声音设计 | 用文字描述一个目标音色 |
 | 声音克隆 | `mimo-v2.5-tts-voiceclone` | `mimo-tts clone` / Web 声音克隆 | 使用已授权的 `mp3` / `wav` 样本 |
-| 本地工作台 | Python 标准库 HTTP Server | `mimo-tts-web` | 表单合成、试听、下载、历史记录 |
+| 本地工作台 | Python 标准库 HTTP Server | `mimo-tts-web` | 表单合成、试听、下载、历史记录、移动端适配 |
 | 调试日志 | 响应脱敏预览 | `--debug` / `MIMO_TTS_DEBUG=1` | 定位 API 错误和返回结构异常 |
 
 ## 界面截图
 
-![MiMo TTS Studio](docs/screenshots/web-studio.png)
+桌面端：
+
+![MiMo TTS Studio desktop](docs/screenshots/web-studio.png)
+
+移动端：
+
+![MiMo TTS Studio mobile](docs/screenshots/web-studio-mobile.png)
 
 截图由本地 Web Studio 生成，仅展示界面状态，不包含 API Key、访问口令或私密音频。
 
@@ -71,6 +77,7 @@ Web Studio 适合日常调试和试音。它支持：
 - 使用风格预设和文本示例快速试验提示词。
 - 在线播放和下载生成音频。
 - 在本机浏览器保存最近生成记录。
+- 响应式移动端布局，在手机浏览器上将参数、辅助示例和历史记录折叠展示，减少小屏幕拥挤。
 - 配置访问口令、限流、并发限制和急停开关。
 
 常用启动命令：

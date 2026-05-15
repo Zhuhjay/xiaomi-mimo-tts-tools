@@ -6,6 +6,7 @@
 
 - Added a local Web Studio with built-in voice synthesis, voice design, voice clone upload, audio playback, download, request history, access token support, rate limits, and kill switch support.
 - Added a Web Studio screenshot under `docs/screenshots/web-studio.png` and referenced it from README.
+- Added a mobile Web Studio screenshot under `docs/screenshots/web-studio-mobile.png` and documented responsive mobile support.
 - Added CLI commands:
   - `mimo-tts voices`
   - `mimo-tts synth`
@@ -21,6 +22,7 @@
 - Reorganized README into a cleaner publishing layout with a feature overview table, screenshot-first flow, compact quick start, collapsible examples, troubleshooting table, and compliance notes.
 - Expanded README kill switch documentation with Windows PowerShell, Windows CMD, macOS/Linux/WSL, absolute path, environment variable, Docker, and multi-instance notes.
 - Added legal/compliance guidance and an AI-assisted completion statement to README.
+- Improved mobile Web Studio panel header wrapping so compact action buttons do not overflow narrow screens.
 - Fixed visible mojibake in built-in Chinese voice names.
 - Expanded `.gitignore` to reduce the chance of committing API keys, certificates, generated audio, logs, and private voice samples.
 
