@@ -18,6 +18,7 @@
 ### Changed
 
 - Rewrote README in UTF-8 Chinese and expanded installation, CLI, Web, Python, singing, prompt, security, and troubleshooting documentation.
+- Reorganized README into a cleaner publishing layout with a feature overview table, screenshot-first flow, compact quick start, collapsible examples, troubleshooting table, and compliance notes.
 - Added legal/compliance guidance and an AI-assisted completion statement to README.
 - Fixed visible mojibake in built-in Chinese voice names.
 - Expanded `.gitignore` to reduce the chance of committing API keys, certificates, generated audio, logs, and private voice samples.
