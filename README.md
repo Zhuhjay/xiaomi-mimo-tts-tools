@@ -91,12 +91,64 @@ mimo-tts-web `
   --max-concurrent 1
 ```
 
-急停开关：
+急停开关用于在不重启服务的情况下临时拒绝所有合成请求。服务会检查急停文件是否存在：文件存在即禁用合成，删除文件即恢复。
+
+默认急停文件：
+
+```text
+tmp/mimo-tts.disabled
+```
+
+Windows PowerShell：
 
 ```powershell
 New-Item -ItemType File -Force tmp/mimo-tts.disabled
 Remove-Item tmp/mimo-tts.disabled
 ```
+
+Windows CMD：
+
+```bat
+type nul > tmp\mimo-tts.disabled
+del tmp\mimo-tts.disabled
+```
+
+macOS / Linux / WSL：
+
+```bash
+mkdir -p tmp
+touch tmp/mimo-tts.disabled
+rm -f tmp/mimo-tts.disabled
+```
+
+也可以把急停文件放到固定运维目录，适合 systemd、Docker、反向代理后部署等场景：
+
+```bash
+mimo-tts-web --kill-switch-file /var/run/mimo-tts.disabled
+touch /var/run/mimo-tts.disabled
+rm -f /var/run/mimo-tts.disabled
+```
+
+Windows 也可以指定绝对路径：
+
+```powershell
+mimo-tts-web --kill-switch-file D:\ops\mimo-tts.disabled
+New-Item -ItemType File -Force D:\ops\mimo-tts.disabled
+Remove-Item D:\ops\mimo-tts.disabled
+```
+
+使用环境变量配置急停文件：
+
+```dotenv
+MIMO_TTS_KILL_SWITCH=tmp/mimo-tts.disabled
+```
+
+注意事项：
+
+- 急停文件所在目录必须对运行 `mimo-tts-web` 的用户可读。
+- 启用或解除急停不需要重启 Web 服务。
+- 在 Docker 中使用时，建议把急停文件目录挂载为 volume，否则容器重建后文件会丢失。
+- 在多实例部署中，每个实例都需要能看到同一个急停文件，或分别创建对应实例的急停文件。
 
 常用 `.env`：
 
