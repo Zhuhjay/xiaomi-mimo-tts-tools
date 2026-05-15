@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mimo-tts-tool"
+version = "0.1.0"
+description = "A lightweight CLI and Python client for Xiaomi MiMo V2.5 TTS."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "tts-tools" }]
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+mimo-tts = "mimo_tts_tool.cli:main"
+mimo-tts-web = "mimo_tts_tool.web:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mimo_tts_tool = ["web_static/*"]

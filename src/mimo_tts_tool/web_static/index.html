@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MiMo TTS Studio</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>MiMo TTS Studio</h1>
+          <p>Xiaomi MiMo-V2.5-TTS</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="randomButton" type="button">随机灵感</button>
+          <div class="status-pill" id="apiStatus">检查配置</div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel side-panel" aria-label="参数">
+          <button class="mobile-section-toggle" type="button" aria-expanded="false">
+            参数与安全
+          </button>
+          <form id="ttsForm">
+            <div class="security-box" id="securityBox">
+              <div>
+                <strong id="securityTitle">安全状态</strong>
+                <span id="securityDetail">读取中</span>
+              </div>
+              <label class="token-field hidden" id="tokenField">
+                访问口令
+                <input id="accessToken" type="password" autocomplete="current-password" placeholder="MIMO_WEB_TOKEN" />
+              </label>
+            </div>
+
+            <div class="field">
+              <label>模式</label>
+              <div class="segments" role="radiogroup" aria-label="模式">
+                <label><input type="radio" name="mode" value="synth" checked />内置音色</label>
+                <label><input type="radio" name="mode" value="design" />声音设计</label>
+                <label><input type="radio" name="mode" value="clone" />声音克隆</label>
+              </div>
+            </div>
+
+            <div class="field" id="voiceField">
+              <label for="voice">音色</label>
+              <select id="voice" name="voice"></select>
+            </div>
+
+            <div class="field hidden" id="voicePromptField">
+              <label for="voicePrompt">音色描述</label>
+              <textarea id="voicePrompt" name="voice_prompt" rows="5" placeholder="年轻女性，温柔、安静，略带气声"></textarea>
+            </div>
+
+            <div class="field hidden" id="sampleField">
+              <label for="sample">样本音频</label>
+              <input id="sample" name="sample" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" />
+            </div>
+
+            <div class="field" id="styleField">
+              <div class="label-row">
+                <label for="style">风格指令</label>
+                <button class="text-button" id="clearStyleButton" type="button">清空</button>
+              </div>
+              <textarea id="style" name="style" rows="5" placeholder="温柔、自然、语速稍慢"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="format">格式</label>
+              <select id="format" name="format">
+                <option value="wav">WAV</option>
+                <option value="mp3">MP3</option>
+              </select>
+            </div>
+
+            <button class="primary-button" id="submitButton" type="submit">生成音频</button>
+          </form>
+        </aside>
+
+        <section class="panel editor-panel" aria-label="文本编辑">
+          <div class="panel-header">
+            <div>
+              <h2>文本</h2>
+              <p id="textStats">0 字</p>
+            </div>
+            <div class="compact-actions">
+              <button class="secondary-button" id="clearTextButton" type="button">清空文本</button>
+            </div>
+          </div>
+
+          <textarea id="text" name="text" form="ttsForm" rows="13" required>你好，欢迎使用 MiMo TTS。</textarea>
+
+          <button class="mobile-submit-button" form="ttsForm" type="submit">生成音频</button>
+
+          <button class="mobile-section-toggle assist-toggle" type="button" aria-expanded="false">
+            辅助与示例
+          </button>
+          <div class="assist-panel">
+            <div class="tool-strip" aria-label="音频标签">
+              <button type="button" data-insert="(开心)">开心</button>
+              <button type="button" data-insert="(低声)">低声</button>
+              <button type="button" data-insert="(叹气)">叹气</button>
+              <button type="button" data-insert="(笑)">笑</button>
+              <button type="button" data-insert="(停顿一下)">停顿</button>
+              <button type="button" data-insert="(唱歌)">唱歌</button>
+            </div>
+
+            <div class="preset-grid">
+              <section>
+                <div class="preset-header">
+                  <h3>风格预设</h3>
+                  <button class="text-button" id="composeStyleButton" type="button">组合</button>
+                </div>
+                <div class="chips" id="styleChips"></div>
+              </section>
+
+              <section>
+                <div class="preset-header">
+                  <h3>文本示例</h3>
+                </div>
+                <div class="chips" id="exampleChips"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel output-panel" aria-label="输出">
+          <div class="panel-header">
+            <div>
+              <h2>输出</h2>
+              <p id="runStatus">待生成</p>
+            </div>
+          </div>
+
+          <audio id="audioPlayer" controls></audio>
+          <div class="actions">
+            <a id="downloadLink" class="secondary-button disabled" href="#" download>下载</a>
+            <button id="clearButton" class="secondary-button" type="button">清空输出</button>
+          </div>
+
+          <dl class="metadata">
+            <div>
+              <dt>模型</dt>
+              <dd id="modelName">-</dd>
+            </div>
+            <div>
+              <dt>格式</dt>
+              <dd id="audioFormat">-</dd>
+            </div>
+          </dl>
+
+          <pre id="errorBox" class="error-box hidden"></pre>
+
+          <section class="history-section">
+            <button class="mobile-section-toggle history-toggle" type="button" aria-expanded="false">
+              历史记录
+            </button>
+            <div class="history-content">
+              <div class="panel-header">
+                <div>
+                  <h2>历史</h2>
+                  <p>本机浏览器保存</p>
+                </div>
+                <button class="text-button" id="clearHistoryButton" type="button">清空</button>
+              </div>
+              <div id="historyList" class="history-list"></div>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
